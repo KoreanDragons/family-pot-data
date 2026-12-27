@@ -1,0 +1,9 @@
+{
+  "name": "family-pot-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "data": "node data-pipeline/build.mjs --out site/data/today.json"
+  }
+}
