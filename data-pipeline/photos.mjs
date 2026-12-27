@@ -39,7 +39,9 @@ async function worker() {
     const strip = join(out, `${r.RCP_SEQ}-s.webp`);
     try {
       if (!existsSync(main)) {
-        const src = sharp(await get(r.ATT_FILE_NO_MAIN || r.ATT_FILE_NO_MK));
+        // 완성 사진이 깨진 요리는 다른 한 장으로 대신한다
+        const read = async (url) => { const image = sharp(await get(url)); await image.metadata(); return image; };
+        const src = await read(r.ATT_FILE_NO_MAIN || r.ATT_FILE_NO_MK).catch(() => read(r.ATT_FILE_NO_MK));
         const { width, height } = await src.metadata();
         const side = Math.min(480, width, height);
         await save(src.resize(side, side, { fit: 'cover' }).flatten({ background: '#fff' }).webp({ quality: 72 }), main);
