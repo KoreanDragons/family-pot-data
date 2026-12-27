@@ -1,6 +1,6 @@
 # family-pot-data
 
-요리 미니앱이 읽는 식재료 가격 파일. GitHub Actions 가 하루 두 번 공공 자료를 받아 `gh-pages` 의 `data/today.json` 하나로 다듬는다.
+요리 미니앱이 읽는 식재료 가격 파일. GitHub Actions 가 날마다 여러 번(새벽·낮) 공공 자료를 받아 `gh-pages` 의 `data/today.json` 하나로 다듬는다.
 
 - 앱이 읽는 주소: https://koreandragons.github.io/family-pot-data/data/today.json
 - `made` 받은 날, `prices` 전국 소매 평균(`now` 최근 조사값, `month` 한 달 전, `year` 작년 같은 때, `day` 조사일), `mart` 마트별 가운데 가격
