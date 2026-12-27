@@ -41,8 +41,11 @@ jobs:
 
       - name: 지난 데이터 받기
         run: |
-          if git fetch --depth=1 origin gh-pages:gh-pages 2>/dev/null; then
-            git worktree add site gh-pages
+          # gh-pages 에는 레시피 사진(photos/)도 있다. 사진은 받지 않고 data/ 만 꺼낸다. 올릴 때 사진은 그대로 남는다
+          if git fetch --depth=1 --filter=blob:none origin gh-pages:gh-pages 2>/dev/null; then
+            git worktree add --no-checkout site gh-pages
+            git -C site sparse-checkout set data
+            git -C site checkout gh-pages
           else
             git worktree add --orphan -b gh-pages site
           fi

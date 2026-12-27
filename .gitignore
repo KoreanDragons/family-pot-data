@@ -2,3 +2,5 @@ node_modules
 site
 fresh
 .env
+recipes/
+photos/
